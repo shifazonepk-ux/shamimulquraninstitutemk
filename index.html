@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ادارہ شمیم القرآن | جامع مسجد سیدہ فاطمۃ الزہرا</title>
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonts for Urdu (Jameel Noori Nastaliq, Noto Nastaliq, Lalezar) and Arabic (Amiri Quran) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;700&family=Lalezar&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/naqash/jameel-noori-nastaleeq-web-font@master/jameel-noori-nastaleeq.css"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- JSON-LD SEO Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "ادارہ شمیم القرآن | جامع مسجد سیدہ فاطمۃ الزہرا",
+      "description": "جامع مسجد سیدہ فاطمۃ الزہرا(س) میں قرآن، تحفیظ، اور درس نظامی کی بہترین تعلیم۔",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ایکسچینج بازار، داتا ٹاؤن موڑ کُھنڈا",
+        "addressCountry": "PK"
+      },
+      "telephone": "+923024189470",
+      "areaServed": "Pakistan"
+    }
+    </script>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+
+
+    <!-- Header -->
+    <header class="glass-header">
+        <div class="logo">
+            <h1 class="nastaliq gradient-text" data-tr="header_title">ادارہ شمیم القرآن</h1>
+            <p data-tr="header_subtitle">جامع مسجد سیدہ فاطمۃ الزہرا</p>
+        </div>
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="#home" data-tr="nav_home">مرکزی صفحہ</a></li>
+                <li><a href="#about" data-tr="nav_about">تعارف</a></li>
+                <li><a href="#courses" data-tr="nav_courses">شعبہ جات</a></li>
+                <li><a href="#mufti-sahib" data-tr="nav_principal">سرپرست و مہتمم</a></li>
+                <li><a href="#pricing" data-tr="nav_pricing">فیس پیکیج</a></li>
+                <li><a href="#timing" data-tr="nav_timing">اوقات</a></li>
+                <li><a href="#admissions" data-tr="nav_admissions">داخلے</a></li>
+                <li><a href="#donation" class="donation-link" data-tr="nav_donation">ڈونیشن</a></li>
+            </ul>
+        </nav>
+        <div class="header-action" style="display: flex; gap: 15px; align-items: center;">
+            <div class="language-toggle premium-card"
+                style="display: flex; border-radius: 30px; overflow: hidden; border: 1px solid var(--gold); padding: 2px;">
+                <button id="lang-ur-desktop" class="lang-btn active" onclick="doTranslate('ur')"
+                    style="background: var(--gold); color: #000; border: none; padding: 5px 15px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; font-family: 'Noto Nastaliq Urdu', serif;">اردو</button>
+                <button id="lang-en-desktop" class="lang-btn" onclick="doTranslate('en')"
+                    style="background: transparent; color: var(--text-light); border: none; padding: 5px 15px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; font-family: 'Poppins', sans-serif;">EN</button>
+            </div>
+            <a href="#contact" class="btn-primary" data-tr="btn_contact_today">آج ہی رابطہ کریں</a>
+        </div>
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay">
+        <button class="mobile-menu-close"><i class="fas fa-times"></i></button>
+        <div class="mobile-menu-content">
+            <div class="language-toggle premium-card mb-4"
+                style="display: inline-flex; border-radius: 30px; overflow: hidden; border: 1px solid var(--gold); padding: 2px; justify-content: center;">
+                <button id="lang-ur-mobile" class="lang-btn active" onclick="doTranslate('ur')"
+                    style="background: var(--gold); color: #000; border: none; padding: 8px 25px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; font-family: 'Noto Nastaliq Urdu', serif; font-size: 1.2rem;">اردو</button>
+                <button id="lang-en-mobile" class="lang-btn" onclick="doTranslate('en')"
+                    style="background: transparent; color: var(--text-light); border: none; padding: 8px 25px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; font-family: 'Poppins', sans-serif; font-size: 1rem;">EN</button>
+            </div>
+            <nav class="mobile-nav">
+                <ul style="border-top: 1px solid rgba(212,175,55,0.2); padding-top: 15px;">
+                    <li><a href="#home" data-tr="nav_home">مرکزی صفحہ</a></li>
+                    <li><a href="#about" data-tr="nav_about">تعارف</a></li>
+                    <li><a href="#courses" data-tr="nav_courses">شعبہ جات</a></li>
+                    <li><a href="#mufti-sahib" data-tr="nav_principal">سرپرست و مہتمم</a></li>
+                    <li><a href="#pricing" data-tr="nav_pricing">فیس پیکیج</a></li>
+                    <li><a href="#timing" data-tr="nav_timing">اوقات</a></li>
+                    <li><a href="#admissions" data-tr="nav_admissions">داخلے</a></li>
+                    <li><a href="#donation" class="donation-link" data-tr="nav_donation">ڈونیشن</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Top Calligraphy Section (Hadith) -->
+    <div class="hadith-banner" data-animate="fade-in-up">
+        <div class="container text-center">
+            <h2 class="arabic-calligraphy" data-tr="hadith_arabic"
+                style="font-family: 'Amiri Quran', serif; font-size: 3rem; color: var(--gold-light); line-height: 1.8; text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); padding: 0 20px;">
+                خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</h2>
+            <p class="hadith-translation nastaliq mt-3 text-white" data-tr="hadith_urdu" style="font-size: 1.5rem;">تم
+                میں سے بہترین وہ ہے جو
+                قرآن سیکھے اور سکھائے۔</p>
+        </div>
+    </div>
+
+    <!-- Scrolling Ticker -->
+    <div class="notice-ticker-wrapper">
+        <div class="notice-ticker">
+            <span class="nastaliq ticker-text">
+                <i class="fas fa-bullhorn text-gold" style="margin-left: 10px;"></i>
+                <span data-tr="ticker_notice">ضروری اطلاع: اس جامعہ میں رہائش کا انتظام نہیں ہے۔</span>
+                <i class="fas fa-circle ticker-dot" style="margin: 0 30px; font-size: 0.5rem; color: var(--gold);"></i>
+                <span data-tr="ticker_notice">ضروری اطلاع: اس جامعہ میں رہائش کا انتظام نہیں ہے۔</span>
+                <i class="fas fa-circle ticker-dot" style="margin: 0 30px; font-size: 0.5rem; color: var(--gold);"></i>
+                <span data-tr="ticker_notice">ضروری اطلاع: اس جامعہ میں رہائش کا انتظام نہیں ہے۔</span>
+                <i class="fas fa-circle ticker-dot" style="margin: 0 30px; font-size: 0.5rem; color: var(--gold);"></i>
+                <span data-tr="ticker_notice">ضروری اطلاع: اس جامعہ میں رہائش کا انتظام نہیں ہے۔</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <canvas id="particle-canvas"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;"></canvas>
+        <div class="hero-overlay"></div>
+        <!-- Ambient premium orbs -->
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+
+        <div class="hero-content container">
+            <div class="hero-text" data-animate="fade-in-up">
+                <span class="badge badge-hero" data-tr="hero_badge">داخلہ سیشن 2026</span>
+                <h1 class="nastaliq main-title" data-tr="hero_title">کیا آپ چاہتے ہیں کہ آپ کا بچہ <span
+                        class="highlight-gold foil-text">قرآن</span>
+                    سے جُڑ جائے؟</h1>
+                <p class="hero-subtitle" data-tr="hero_subtitle">علمِ دین بھی حاصل کرے… اور بہترین انسان بھی بنے؟ اپنے
+                    بچوں کو دین اسلام سے
+                    منسلک رکھیں تاکہ ان کی دین و دنیا سنور جائے۔</p>
+                <div class="hero-buttons">
+                    <a href="#admissions" class="btn-primary btn-large" data-tr="hero_btn_admissions">داخلہ فارم</a>
+                    <a href="#about" class="btn-secondary btn-large" data-tr="hero_btn_about">مزید جانیے <i
+                            class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual" data-animate="fade-in-left">
+                <div class="image-wrapper glass-card">
+                    <img src="assets/masjid_zahra.png" alt="مسجد فاطمۃ الزہرا" class="floating-img">
+                    <div class="floating-badge top-right">
+                        <i class="fas fa-star and-crescent"></i>
+                        <span data-tr="hero_badge_pure">پاکیزہ ماحول</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,131.54,203.2,126.31,248.81,123.1,291.56,108.91,321.39,56.44Z"
+                    class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section pattern-bg">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images" data-animate="fade-in-right">
+                    <div class="img-stack">
+                        <img src="assets/quran_kids.png" alt="بچے قرآن پڑھتے ہوئے" class="img-front shadow-lg rounded">
+                    </div>
+                </div>
+                <div class="about-text" data-animate="fade-in-up">
+                    <h4 class="sub-heading" data-tr="about_sub">خصوصیات ادارہ</h4>
+                    <h2 class="nastaliq text-primary" data-tr="about_title">بہترین تربیت کا ضامن</h2>
+                    <p class="lead" data-tr="about_lead">جامع مسجد سیدہ فاطمتہ الزَہراء ایکسچینج بازار، داتا ٹاؤن موڑ
+                        کُھنڈا میں نمایاں مقام
+                        رکھتی ہے۔</p>
+                    <ul class="features-list">
+                        <li data-tr="about_f1"><i class="fas fa-check-circle"></i> <strong>قابل اور ماہر
+                                اساتذہ:</strong> ماہر فن اساتذہ کی
+                            زیر نگرانی تعلیم۔</li>
+                        <li data-tr="about_f2"><i class="fas fa-check-circle"></i> <strong>علیحدہ کلاسیں:</strong> طلباء
+                            و طالبات کے لیے
+                            علیحدہ کلاسوں کا باقاعدہ انتظام۔</li>
+                        <li data-tr="about_f3"><i class="fas fa-check-circle"></i> <strong>سازگار ماحول:</strong> بچوں
+                            کے لیے سازگار اور
+                            پاکیزہ تربیتی ماحول۔</li>
+                        <li data-tr="about_f4"><i class="fas fa-check-circle"></i> <strong>اصلاحِ باطن:</strong> اصلاح
+                            باطن کے لیے بزرگوں
+                            کے
+                            بیانات کا باقاعدہ انعقاد۔</li>
+                        <li data-tr="about_f5"><i class="fas fa-check-circle"></i> <strong>مقالات:</strong> امت مسلمہ
+                            میں ابھرتے ہوئے مسائل
+                            پر شاندار مقالہ جات۔</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="section-header text-center" data-animate="fade-in-up">
+                <h4 class="sub-heading" data-tr="courses_sub">ہمارے منفرد</h4>
+                <h2 class="nastaliq text-primary" data-tr="courses_title">شعبہ جات</h2>
+                <div class="heading-line"></div>
+                <div class="nisab-badge" data-animate="zoom-in" data-tr="courses_badge">تنظیم المدارس اہلسنت پاکستان کا
+                    نصاب</div>
+                <p data-tr="courses_desc">ہر طالبعلم کی ذہنی اور روحانی ضروریات کو مدنظر رکھتے ہوئے ترتیب دیے گئے کورسز
+                </p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card glass-card" data-animate="fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="course-icon"><i class="fas fa-book-quran"></i></div>
+                    <h3 class="nastaliq" data-tr="c1_title">عالم دین کورس</h3>
+                    <div class="course-tag" data-tr="c1_tag">درسِ نظامی</div>
+                    <p data-tr="c1_desc">مکمل درسِ نظامی، جس میں قرآن، حدیث، فقہ اور عربی زبان کے تمام علوم شامل ہیں۔
+                    </p>
+                </div>
+                <!-- Course 2 -->
+                <div class="course-card glass-card" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="course-icon"><i class="fas fa-quran"></i></div>
+                    <h3 class="nastaliq" data-tr="c2_title">ترجمہ و تفسیر القرآن</h3>
+                    <div class="course-tag" data-tr="c2_tag">مکمل کورس</div>
+                    <p data-tr="c2_desc">قرآن پاک کے احکامات اور معانی کو گہرائی سے سمجھنے کا نادر موقع، باوضو اور موثر
+                        انداز میں۔</p>
+                </div>
+                <!-- Course 3 -->
+                <div class="course-card glass-card" data-animate="fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="course-icon"><i class="fas fa-heart"></i></div>
+                    <h3 class="nastaliq" data-tr="c3_title">تحفیظ القرآن</h3>
+                    <div class="course-tag" data-tr="c3_tag">حفظ کورس</div>
+                    <p data-tr="c3_desc">بچوں کے سینوں کو اللہ کے کلام سے منور کرنے کا بہترین اور تیز ترین تحفیظ
+                        پروگرام۔</p>
+                </div>
+                <!-- Course 4 -->
+                <div class="course-card glass-card" data-animate="fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="course-icon"><i class="fas fa-book-open"></i></div>
+                    <h3 class="nastaliq" data-tr="c4_title">ناظرہ قرآن</h3>
+                    <div class="course-tag" data-tr="c4_tag">بنیادی کورس</div>
+                    <p data-tr="c4_desc">تجوید اور مخارج کے ساتھ قرآن پاک کی درست تلاوت سیکھنے کا منظم انداز۔</p>
+                </div>
+                <!-- Course 5 -->
+                <div class="course-card glass-card" data-animate="fade-in-up" style="animation-delay: 0.5s;">
+                    <div class="course-icon"><i class="fas fa-scroll"></i></div>
+                    <h3 class="nastaliq" data-tr="c5_title">عقائد و مسائل</h3>
+                    <div class="course-tag" data-tr="c5_tag">جامع نوٹس</div>
+                    <p data-tr="c5_desc">روزمرہ زندگی کے اسلامی مسائل اور عقائد کی درستگی پر خصوصی اور جامع نشستیں۔</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing / Motivation Section -->
+    <section id="pricing" class="pricing-section dark-bg">
+        <div class="container">
+            <div class="section-header text-center" data-animate="fade-in-up">
+                <h4 class="sub-heading text-gold" data-tr="pricing_sub">خیر کا سفر</h4>
+                <h2 class="nastaliq text-white" data-tr="pricing_title">صدقہ جاریہ اور آپ کا حصہ</h2>
+                <div class="heading-line line-gold"></div>
+                <p class="text-light" data-tr="pricing_desc">باقی مارکیٹ اور دیگر اداروں میں ان کورسز کی کیا فیس لی جاتی
+                    ہے؟ اور ہمارے ہاں؟</p>
+            </div>
+
+            <div class="pricing-comparison">
+                <!-- Market Prices -->
+                <div class="market-pricing box-shadow-light" data-animate="flip-in-right">
+                    <h3 class="nastaliq text-muted" data-tr="price_market_title">عام اداروں کے پیکیجز</h3>
+                    <ul class="pricing-list">
+                        <li><span class="course-name" data-tr="course_dars">درسِ نظامی:</span> <span
+                                class="price strike-through" data-tr="price_8k">ماہانہ 8,000 روپے</span></li>
+                        <li><span class="course-name" data-tr="course_hifz">تحفیظ القرآن:</span> <span
+                                class="price strike-through" data-tr="price_5k">ماہانہ 5,000 روپے</span></li>
+                        <li><span class="course-name" data-tr="course_tafseer">تفسیر القرآن:</span> <span
+                                class="price strike-through" data-tr="price_4k">ماہانہ 4,000 روپے</span></li>
+                        <li class="total-cost"><span class="course-name" data-tr="course_yearly">سالانہ تخمینہ:</span>
+                            <span class="price strike-through" data-tr="price_lakhs">لاکھوں روپے</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="vs-badge">VS</div>
+
+                <!-- Our Offer -->
+                <div class="our-pricing premium-card" data-animate="flip-in-left">
+                    <div class="ribbon"><span data-tr="price_gift">ہدیہ</span></div>
+                    <h3 class="nastaliq text-dark" data-tr="price_our_title">جامع مسجد فاطمۃ الزہرا</h3>
+                    <ul class="pricing-list">
+                        <li><span class="course-name" data-tr="course_dars">درسِ نظامی:</span> <span
+                                class="price free-badge" data-tr="price_free">مفت</span></li>
+                        <li><span class="course-name" data-tr="course_hifz">تحفیظ القرآن:</span> <span
+                                class="price free-badge" data-tr="price_free">مفت</span></li>
+                        <li><span class="course-name" data-tr="course_tafseer">تفسیر القرآن:</span> <span
+                                class="price free-badge" data-tr="price_free">مفت</span></li>
+                        <li><span class="course-name" data-tr="course_all">باقی تمام کورسز:</span> <span
+                                class="price free-badge" data-tr="price_free">مفت</span></li>
+                    </ul>
+                    <div class="pricing-cta">
+                        <h4 class="nastaliq text-primary" data-tr="price_msg1">یہ خالصتاً للہِ (اللہ کی رضا کے لیے) ہے!
+                        </h4>
+                        <p data-tr="price_msg2">ہمارا مقصد تجارت نہیں، بلکہ دین کی اشاعت اور بچوں کا قیمتی مستقبل بنانا
+                            ہے۔</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timing Section -->
+    <section id="timing" class="timing-section dark-bg pattern-bg" style="padding: 100px 0;">
+        <div class="container">
+            <div class="section-header text-center" data-animate="fade-in-up">
+                <h4 class="sub-heading text-gold" data-tr="timing_sub">معمولات</h4>
+                <h2 class="nastaliq" data-tr="timing_title" style="color: var(--gold-light);">اوقاتِ تعلیم</h2>
+                <div class="heading-line line-gold"></div>
+            </div>
+
+            <div class="timing-card-wrapper text-center" data-animate="zoom-in"
+                style="max-width: 700px; margin: 0 auto; width: 100%;">
+                <div class="timing-card premium-card glass-card-solid"
+                    style="padding: clamp(20px, 5vw, 50px) clamp(15px, 3vw, 30px); display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(6,36,26,0.95), rgba(13,71,52,0.9)); border: 2px solid var(--gold);">
+                    <div class="clock-icon-wrapper pulse-animation" style="margin-bottom: 20px;">
+                        <i class="far fa-clock"
+                            style="font-size: clamp(3rem, 8vw, 5rem); color: var(--gold); filter: drop-shadow(0 0 20px rgba(212,175,55,0.8));"></i>
+                    </div>
+                    <h3 class="nastaliq text-white" data-tr="timing_time"
+                        style="font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.5; text-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                        8:30 صبح
+                        تا 1:30 دوپہر</h3>
+                    <div class="heading-line line-gold mt-3 mb-3" style="width: 80px;"></div>
+                    <p class="text-light mt-2 nastaliq" data-tr="timing_desc"
+                        style="font-size: clamp(1.2rem, 4vw, 1.8rem);">روزانہ کی کلاسز
+                        اور تعلیم کا باقاعدہ وقت</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Donation Section -->
+    <section id="donation" class="donation-section dark-bg pattern-bg"
+        style="padding: 100px 0; border-top: 3px solid var(--gold);">
+        <div class="container">
+            <div class="section-header text-center" data-animate="fade-in-up">
+                <i class="fas fa-hand-holding-heart mb-3"
+                    style="font-size: 3rem; color: var(--gold); filter: drop-shadow(0 0 10px rgba(212,175,55,0.6)); display: inline-block;"></i>
+                <h4 class="sub-heading text-gold" data-tr="donation_sub">صدقہ جاریہ</h4>
+                <h2 class="nastaliq text-primary" data-tr="donation_title" style="color: var(--gold-light);">عطیات و
+                    تعاون</h2>
+                <div class="heading-line line-gold"></div>
+                <p class="lead text-light nastaliq" data-tr="donation_desc" style="font-size: 1.4rem;">دینِ اسلام کی
+                    اشاعت، بچوں کی تعلیم اورجامع مسجد کے لیے اپنے عطیات صدقہ جاریہ کے طور پر جمع کروائیں۔</p>
+            </div>
+
+            <!-- Motivational Calligraphy (Ayat) -->
+            <div class="ayat-box text-center mb-5" data-animate="zoom-in"
+                style="background: rgba(0,0,0,0.3); padding: clamp(20px, 4vw, 40px) 15px; border-radius: var(--radius-lg); border: 1px solid rgba(212,175,55,0.2); max-width: 900px; margin: 0 auto; width: 100%; overflow: hidden;">
+                <h2 class="arabic-calligraphy" data-tr="ayat_arabic"
+                    style="font-family: 'Amiri Quran', serif; font-size: clamp(1.8rem, 5vw, 3.5rem); color: var(--gold-light); line-height: 2; padding: 0 5px; text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);">
+                    مَثَلُ الَّذِينَ يُنْفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنْبَتَتْ سَبْعَ
+                    سَنَابِلَ</h2>
+                <div class="heading-line line-gold mt-4 mb-4" style="width: 80px;"></div>
+                <p class="hadith-translation nastaliq text-white" data-tr="ayat_urdu"
+                    style="font-size: clamp(1.2rem, 3vw, 1.6rem); letter-spacing: 0;">جو لوگ
+                    اپنے مال اللہ کی راہ میں خرچ کرتے ہیں ان کی مثال اس دانے کی سی ہے جس سے سات بالیاں اگیں۔ (البقرۃ:
+                    261)</p>
+            </div>
+
+            <!-- Donation Content Split Layout -->
+            <div class="donation-split-layout" data-animate="fade-in-up"
+                style="display: flex; flex-wrap: wrap; gap: 30px; align-items: stretch; justify-content: center; max-width: 1100px; margin: 0 auto; box-shadow: 0 15px 40px rgba(0,0,0,0.5); border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(135deg, rgba(6,36,26,0.9), rgba(13,71,52,0.9)); border: 2px solid var(--gold);">
+
+                <!-- Image Side -->
+                <div class="donation-image-side"
+                    style="flex: 1; min-width: 250px; position: relative; min-height: 300px; border-left: 2px solid rgba(212,175,55,0.3);">
+                    <img src="assets/donation-image.png" alt="Premium Islamic Geometry"
+                        style="position: absolute; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.1);">
+                    <div
+                        style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 50%); display: flex; align-items: flex-end; padding: clamp(15px, 3vw, 30px);">
+                        <h3 class="nastaliq text-gold" data-tr="bank_img_title"
+                            style="font-size: clamp(1.5rem, 4vw, 2.2rem); text-shadow: 0 5px 15px rgba(0,0,0,0.9);">اللہ
+                            کے راستے میں خرچ
+                            کریں</h3>
+                    </div>
+                </div>
+
+                <!-- Bank Details Side -->
+                <div class="donation-details-side text-center"
+                    style="flex: 1.2; min-width: 250px; padding: clamp(20px, 4vw, 40px) clamp(15px, 3vw, 30px); position: relative; width: 100%;">
+                    <div class="ribbon"><span data-tr="bank_ribbon">تعاون</span></div>
+
+                    <div class="bank-logo mb-3">
+                        <i class="fas fa-university pulse-animation"
+                            style="font-size: 5rem; color: var(--gold); filter: drop-shadow(0 0 15px rgba(212,175,55,0.7));"></i>
+                    </div>
+
+                    <h3 class="text-white mt-4"
+                        style="font-family: 'Poppins', Arial, sans-serif; font-weight: 800; font-size: 2.2rem; letter-spacing: 2px; text-shadow: 0 4px 10px rgba(0,0,0,0.8);">
+                        UBL BANK PAKISTAN</h3>
+
+                    <div class="account-details mt-5">
+                        <div class="detail-row mb-4"
+                            style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 12px; border: 1px solid rgba(212,175,55,0.3);">
+                            <span class="detail-label nastaliq text-gold" data-tr="bank_acc_title_lbl"
+                                style="font-size: 1.4rem; display: block; margin-bottom: 5px;">اکاؤنٹ ٹائٹل</span>
+                            <span class="detail-value text-white"
+                                style="font-family: 'Poppins', Arial, sans-serif; font-size: 1.8rem; font-weight: bold; letter-spacing: 1px;">Muhammad
+                                Roshan din</span>
+                        </div>
+
+                        <div class="detail-row highlight-box mt-4"
+                            style="background: rgba(0,0,0,0.5); padding: 30px 20px; border-radius: 15px; border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                            <span class="detail-label nastaliq text-gold mb-3" data-tr="bank_iban_lbl"
+                                style="font-size: 1.6rem; display: block;">IBAN نمبر</span>
+
+                            <div class="iban-container"
+                                style="display: flex; flex-direction: column; align-items: center; gap: 15px; width: 100%;">
+                                <span class="detail-value iban-number text-white" id="homeIbanText"
+                                    style="font-family: monospace; font-size: clamp(1rem, 3vw, 1.4rem); letter-spacing: 1px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); word-break: break-all; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px; width: 100%; display: block;">PK78
+                                    UNIL 0109 0003 2775 7438</span>
+
+                                <button class="btn-copy box-shadow-glow" onclick="copyHomeIBAN()" aria-label="Copy IBAN"
+                                    title="IBAN کاپی کریں"
+                                    style="background: var(--gold); border: none; border-radius: 50px; padding: 12px 30px; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px;">
+                                    <i class="far fa-copy" style="color: var(--primary-dark); font-size: 1.4rem;"></i>
+                                    <span class="nastaliq text-primary" data-tr="bank_copy_btn"
+                                        style="font-size: 1.2rem; font-weight: bold;">کاپی کریں</span>
+                                </button>
+                            </div>
+                            <span id="homeCopyMsg" class="nastaliq text-white mt-3 d-block" data-tr="bank_copied_msg"
+                                style="display: none; font-size: 1.2rem; background: var(--primary-color); padding: 5px 15px; border-radius: 20px; width: max-content; margin: 15px auto 0;">نمبر
+                                کامیابی سے کاپی ہو گیا!</span>
+                        </div>
+                    </div>
+
+                    <div class="donation-cta text-center mt-5 pt-4" style="border-top: 1px solid rgba(212,175,55,0.2);">
+                        <p class="nastaliq text-light mb-4" data-tr="bank_hadith"
+                            style="font-size: 1.5rem; line-height: 1.8;">"جہنم کی آگ سے
+                            بچو، خواہ کھجور کا ایک ٹکڑا دے کر ہی کیوں نہ ہو۔"</p>
+                        <a href="https://wa.me/923024189470" target="_blank" class="btn-primary"
+                            style="font-size: clamp(1rem, 3.5vw, 1.3rem); border-radius: 50px; padding: clamp(10px, 3vw, 15px) clamp(15px, 4vw, 30px); display: inline-flex; align-items: center; justify-content: center; gap: 10px;">
+                            <span data-tr="bank_btn_whatsapp">آج ہی حصہ ملائیں / رسید بھیجیں</span> <i
+                                class="fab fa-whatsapp" style="font-size: 1.5rem;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section id="admissions" class="admissions-section">
+        <div class="container">
+            <div class="admissions-card glass-card-solid" data-animate="zoom-in">
+                <div class="admissions-content">
+                    <div class="notice-badge pulse-animation" data-tr="adm_badge">نوٹ کیجیے!</div>
+                    <h2 class="nastaliq main-admission-title" data-tr="adm_title">داخلے جاری ہیں — سیشن 2026</h2>
+                    <p class="deadline-text" data-tr="adm_desc">داخلے <span class="highlight-date" data-tr="adm_date">10
+                            شوال المکرم</span> تک جاری ہیں۔ اپنی
+                        نشست ابھی بک کروائیں!</p>
+                    <div class="contact-methods">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4 data-tr="adm_address_lbl">ہمارا پتہ</h4>
+                                <p data-tr="adm_address">ایکسچینج بازار، داتا ٹاؤن موڑ کُھنڈا</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <h4 data-tr="adm_info_lbl">برائے معلومات</h4>
+                                <p class="nastaliq text-primary" style="font-size: 1.6rem;">0302-4189470</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="tel:03024189470" class="btn-primary btn-giant box-shadow-glow" data-tr="adm_btn">آج ہی
+                        رابطہ کریں اور مستقبل محفوظ
+                        بنائیں</a>
+                </div>
+                <div class="admissions-image">
+                    <img src="assets/dars_nizami.png" alt="اسلامی کتب" class="rounded-corner shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principal Section -->
+    <section id="mufti-sahib" class="principal-section pattern-bg">
+        <div class="container">
+            <div class="principal-card glass-card-solid text-center principal-card-inner" data-animate="fade-in-up">
+                <h4 class="sub-heading text-gold" data-tr="prin_sub">سرپرست و مہتمم</h4>
+                <h2 class="nastaliq bombay-black foil-text principal-title" data-tr="prin_title">مفتی غلام شہاب الدین
+                    صابر القادری</h2>
+                <div class="heading-line line-gold principal-line"></div>
+                <p class="lead text-dark nastaliq principal-quote" data-tr="prin_quote">"اپنے بچوں کو دینِ اسلام سے
+                    منسلک رکھیں تاکہ ان کی
+                    دین و دنیا سنور جائے۔"</p>
+                <div class="contact-number pulse-animation principal-contact">
+                    <i class="fab fa-whatsapp"></i> 0302-4189470
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inquiry Form Section -->
+    <section id="contact-form" class="inquiry-section">
+        <div class="container">
+            <div class="glass-card-solid form-card form-wrapper" data-animate="zoom-in">
+                <div class="section-header text-center">
+                    <h4 class="sub-heading text-gold" data-tr="form_sub">مزید معلومات کے لیے</h4>
+                    <h2 class="nastaliq text-primary" data-tr="form_title">ہمیں میسج بھیجیں</h2>
+                    <div class="heading-line"></div>
+                </div>
+                <form class="inquiry-form form-grid" action="#" method="get">
+                    <div class="form-grid-2">
+                        <input type="text" id="form_name" placeholder="آپ کا نام" required class="form-input">
+                        <input type="tel" id="form_phone" placeholder="فون / واٹس ایپ نمبر" required class="form-input">
+                    </div>
+                    <select required class="form-input" id="form_course">
+                        <option value="" disabled selected data-tr="form_opt_def">کورس منتخب کریں</option>
+                        <option value="dars" data-tr="form_opt_dars">عالم دین کورس (درس نظامی)</option>
+                        <option value="tafseer" data-tr="form_opt_tafseer">ترجمہ و تفسیر القرآن</option>
+                        <option value="hifz" data-tr="form_opt_hifz">تحفیظ القرآن</option>
+                        <option value="nazra" data-tr="form_opt_nazra">ناظرہ قرآن</option>
+                        <option value="other" data-tr="form_opt_other">دیگر کوائف / معلومات</option>
+                    </select>
+                    <button type="submit" class="btn-primary btn-large box-shadow-glow mt-3"><span
+                            data-tr="form_btn">پیغام بھیجیں</span> <i class="fas fa-paper-plane"
+                            style="margin-right: 10px;"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h2 class="nastaliq gradient-text-gold foil-text" data-tr="foot_title">ادارہ شمیم القرآن</h2>
+                <p data-tr="foot_subtitle">جامع مسجد سیدہ فاطمۃ الزہرا(س)</p>
+                <p class="footer-desc" data-tr="foot_desc">علم، تربیت اور کردار سازی کا بہترین انتخاب۔ آج ہی اپنے بچوں
+                    کو دینی و دنیاوی
+                    تعلیم کے زیور سے آراستہ کریں۔</p>
+            </div>
+            <div class="footer-links">
+                <h3 class="nastaliq" data-tr="foot_links_title">رابطہ و معلومات</h3>
+                <ul>
+                    <li class="nastaliq" data-tr="foot_mufti" style="font-size: 1.5rem; color: var(--gold);">مفتی غلام
+                        شہاب الدین صابر
+                        القادری</li>
+                    <li class="contact-number-li">
+                        0302-4189470 <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.5rem;"></i></li>
+                    <li data-tr="foot_address">ایکسچینج بازار، داتا ٹاؤن موڑ کُھنڈا</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-tr="foot_copy">&copy; 2026 ادارہ شمیم القرآن، جامع مسجد سیدہ فاطمۃ الزہرا ایکسچینج بازار، داتا ٹاؤن
+                موڑ کُھنڈا۔ تمام
+                حقوق محفوظ ہیں۔</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923024189470" target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="tooltip-text nastaliq" data-tr="float_wa">ہم سے رابطہ کریں</span>
+    </a>
+
+    <!-- Application Engine Scripts -->
+    <script src="translations.js"></script>
+    <script src="main.js"></script>
+    <script>
+        function copyHomeIBAN() {
+            var ibanText = document.getElementById("homeIbanText").innerText;
+            navigator.clipboard.writeText(ibanText).then(function () {
+                var copyMsg = document.getElementById("homeCopyMsg");
+                copyMsg.style.display = "block";
+                setTimeout(function () {
+                    copyMsg.style.display = "none";
+                }, 2000);
+            }, function (err) {
+                console.error('Could not copy text: ', err);
+            });
+        }
+    </script>
+</body>
+
+</html>
